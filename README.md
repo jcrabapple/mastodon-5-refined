@@ -2,11 +2,9 @@
 
 A clean, drop-in CSS theme for **Mastodon 5.0+** that addresses common UI/UX complaints from the 5.0 web redesign while adding quality-of-life improvements. Supports Light, Dark, Auto, High Contrast, and Mastodon 5's color tokens.
 
-## Screenshots
+## Screenshot
 
-| Dark Mode | Light Mode |
-| --- | --- |
-| ![Dark Mode](screenshots/dark-mode.png) | ![Light Mode](screenshots/light-mode.png) |
+![Dark mode](screenshots/screenshot.png)
 
 ## Complaints Addressed
 
