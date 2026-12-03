@@ -4,9 +4,9 @@ A clean, drop-in CSS theme for **Mastodon 5.0+** that addresses common UI/UX com
 
 ## Screenshots
 
-| Dark Mode | Light Mode |
+| Before | After (Mastodon 5 Refined) |
 | --- | --- |
-| ![Dark Mode](screenshots/dark-mode.png) | ![Light Mode](screenshots/light-mode.png) |
+| ![Before](screenshots/before.png) | ![After](screenshots/after.png) |
 
 ## Complaints Addressed
 
