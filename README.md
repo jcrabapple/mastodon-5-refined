@@ -50,15 +50,31 @@ A clean, drop-in CSS theme for **Mastodon 5.0+** that addresses common UI/UX com
 
 *(Note: Using the Custom CSS field applies the styles on top of all themes on your instance.)*
 
-### Option 3: Optional Selectable Theme (Admins)
-Layer `mastodon-5-refined.css` on top of Mastodon's compiled `styles/application.scss` (default theme CSS), register it in `config/themes.yml`:
+### Option 3: Optional Selectable Theme (Source Builds / Admins)
+If you are building Mastodon 5.0+ from source with `assets:precompile`:
+
+1. Copy [`mastodon-5-refined.css`](mastodon-5-refined.css) to `app/javascript/styles/mastodon-5-refined.css`.
+2. Create `app/javascript/styles/mastodon-refined.scss` so Sass layers the overrides onto Mastodon's default theme:
+
+```scss
+@use 'application';
+@use 'mastodon-5-refined';
+```
+
+3. Register the theme in `config/themes.yml` (including `colors` preserves Mastodon 5's built-in accent picker):
 
 ```yaml
 mastodon-refined:
   path: styles/mastodon-refined.scss
+  colors:
+    - indigo
+    - lime
+    - pink
+    - orange
+    - cyan
 ```
 
-Add the display name to `config/locales/en.yml` (or a custom locale file):
+4. Add the display name to `config/locales/en.yml` (or a custom locale file):
 
 ```yaml
 en:
@@ -66,7 +82,9 @@ en:
     mastodon-refined: Mastodon 5 Refined
 ```
 
-Precompile/register the asset in your Vite manifest and restart Mastodon.
+5. Precompile assets (`RAILS_ENV=production bundle exec rails assets:precompile`) and restart Mastodon.
+
+*(Note: Prebuilt Mastodon Docker images strip Node/Vite build dependencies, so `assets:precompile` is not available inside the runtime container. On Docker installs, use Option 2 or append `mastodon-5-refined.css` to the compiled default stylesheet and update `public/packs/.vite/manifest.json` SRI hashes.)*
 
 ## License
 
