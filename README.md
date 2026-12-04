@@ -37,6 +37,11 @@ A clean, drop-in CSS theme for **Mastodon 5.0+** that addresses common UI/UX com
 - **Reading rhythm & scrollbars**: Comfortable `1.5` line-height on post bodies and clean thin scrollbars.
 - **Reduced motion support**: Respects both `prefers-reduced-motion: reduce` and Mastodon's `.reduce-motion` setting.
 
+## Variants
+
+- **`mastodon-5-refined.css`** (default): `760px` single-column feed with centered floating composer.
+- **`mastodon-5-refined-wide.css`** (**Mastodon 5 Refined (Wide)**): Single-column-only wide variant that expands the main feed to `1120px` and docks the open composer to the top-right (`>= 1024px`) with a lighter backdrop so the feed stays readable behind it. Advanced (multi-column) layout is untouched. *(Pure CSS limit: Mastodon 5's React composer still applies `inert` and body scroll-lock while open until minimized or closed.)*
+
 ## Installation
 
 ### Option 1: Personal Browser Extension (Stylus / UserCSS)
